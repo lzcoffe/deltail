@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BH Detail — Estética Automotiva | Belo Horizonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#060d1c;
+    --navy-900:#0a1830;
+    --navy-800:#102849;
+    --navy-700:#173766;
+    --gold-500:#f0b90b;
+    --gold-400:#f7ce4b;
+    --gold-700:#a97e12;
+    --cream:#f4efe0;
+    --steel:#8b96a8;
+    --steel-dark:#5c6779;
+    --line: rgba(240,185,11,0.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-950);
+    color:var(--cream);
+    font-family:'Barlow',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .num{font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* subtle chrome sweep used across cards */
+  .sweep{position:relative;overflow:hidden;}
+  .sweep::after{
+    content:"";
+    position:absolute; top:0; left:-60%;
+    width:40%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(240,185,11,0.14), transparent);
+    transform:skewX(-18deg);
+    transition:left 0.7s ease;
+    pointer-events:none;
+  }
+  .sweep:hover::after{ left:120%; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(6,13,28,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:42px; height:42px; border-radius:8px; object-fit:cover;}
+  .brand span{font-family:'Oswald',sans-serif; font-weight:600; font-size:18px; letter-spacing:0.08em;}
+  .brand span b{color:var(--gold-500);}
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav ul a{
+    font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--steel); transition:color 0.25s;
+    position:relative;
+  }
+  nav ul a:hover{color:var(--gold-400);}
+  .nav-cta{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--gold-700); color:var(--gold-400);
+    padding:10px 20px; font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+    border-radius:2px; transition:all 0.25s;
+  }
+  .nav-cta:hover{background:var(--gold-500); color:var(--navy-950); border-color:var(--gold-500);}
+  .burger{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:76px;
+    background:
+      radial-gradient(ellipse at 78% 30%, rgba(240,185,11,0.10), transparent 55%),
+      radial-gradient(ellipse at 15% 80%, rgba(23,55,102,0.55), transparent 60%),
+      linear-gradient(180deg, var(--navy-950), #081426 60%, var(--navy-950));
+    overflow:hidden;
+  }
+  .hero::before{
+    /* faint diagonal grille lines evoking the badge grille icon */
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(240,185,11,0.045) 0px, rgba(240,185,11,0.045) 2px, transparent 2px, transparent 46px);
+    mask-image:linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold-400); font-weight:600;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--gold-500);}
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 72px);
+    line-height:1.04;
+    font-weight:600;
+    color:var(--cream);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold-500);
+    display:block;
+  }
+  .hero p.lead{
+    margin-top:26px; max-width:520px;
+    font-size:17px; line-height:1.7; color:var(--steel);
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold-500); color:var(--navy-950);
+    padding:16px 30px; font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    border-radius:2px; transition:transform 0.2s, box-shadow 0.2s;
+    box-shadow:0 0 0 rgba(240,185,11,0);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(240,185,11,0.5);}
+  .btn-ghost{
+    border:1px solid rgba(244,239,224,0.25); color:var(--cream);
+    padding:16px 30px; font-size:13px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+    border-radius:2px; transition:border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover{border-color:var(--gold-500); color:var(--gold-400);}
+
+  .hero-stats{
+    display:flex; gap:36px; margin-top:56px; padding-top:30px;
+    border-top:1px solid var(--line);
+  }
+  .hero-stats div b{
+    font-family:'Bebas Neue',sans-serif; font-size:34px; color:var(--gold-500); display:block; letter-spacing:0.03em;
+  }
+  .hero-stats div span{font-size:12px; color:var(--steel); letter-spacing:0.05em;}
+
+  .badge-wrap{
+    position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .badge-halo{
+    position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(240,185,11,0.16), transparent 68%);
+    filter:blur(2px);
+  }
+  .badge-ring{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    border:1px dashed rgba(240,185,11,0.35);
+    animation:spin 40s linear infinite;
+  }
+  .badge-ring::before, .badge-ring::after{
+    content:""; position:absolute; width:6px; height:6px; background:var(--gold-500); border-radius:50%;
+  }
+  .badge-ring::before{top:-3px; left:50%; margin-left:-3px;}
+  .badge-ring::after{bottom:-3px; left:50%; margin-left:-3px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .badge-img{
+    position:relative; width:280px; height:280px; object-fit:contain;
+    filter:drop-shadow(0 25px 45px rgba(0,0,0,0.55));
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--navy-900);
+    overflow:hidden; white-space:nowrap;
+    padding:16px 0;
+  }
+  .marquee div{
+    display:inline-block; animation:scroll 26s linear infinite;
+    font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.22em; text-transform:uppercase; color:var(--steel-dark);
+  }
+  .marquee span{color:var(--gold-500); margin:0 18px;}
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .kicker{
+    display:flex; align-items:center; gap:10px;
+    font-size:12px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold-500); font-weight:700;
+    margin-bottom:16px;
+  }
+  .kicker::before{content:""; width:22px; height:1px; background:var(--gold-500);}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px); font-weight:600; line-height:1.15;}
+  .section-head p{margin-top:18px; color:var(--steel); font-size:16px; line-height:1.7; max-width:560px;}
+
+  /* ---------- SOBRE ---------- */
+  .sobre{background:linear-gradient(180deg, var(--navy-950), var(--navy-900) 50%, var(--navy-950));}
+  .sobre-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;}
+  .sobre-plate{
+    position:relative; border:1px solid var(--line); border-radius:4px;
+    padding:44px 36px; background:var(--navy-800);
+  }
+  .sobre-plate::before{
+    content:""; position:absolute; top:14px; left:14px; right:14px; bottom:14px;
+    border:1px solid rgba(240,185,11,0.28); border-radius:2px; pointer-events:none;
+  }
+  .sobre-plate .num{font-size:64px; color:var(--gold-500); line-height:1;}
+  .sobre-plate p{margin-top:14px; color:var(--steel); font-size:14px; line-height:1.6;}
+  .sobre-text p{color:var(--steel); font-size:16px; line-height:1.8; margin-bottom:18px;}
+  .sobre-text strong{color:var(--cream);}
+  .check-list{margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:14px 24px;}
+  .check-list li{list-style:none; display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--cream);}
+  .check-list li::before{content:"◆"; color:var(--gold-500); font-size:9px; margin-top:5px;}
+
+  /* ---------- SERVICOS ---------- */
+  .servicos{background:var(--navy-950);}
+  .serv-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .serv-card{
+    background:var(--navy-950); padding:40px 34px; position:relative;
+    transition:background 0.3s;
+  }
+  .serv-card:hover{background:var(--navy-800);}
+  .serv-card .icon{
+    width:52px; height:52px; border:1px solid var(--gold-700); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:24px;
+    color:var(--gold-500);
+  }
+  .serv-card h3{font-size:19px; font-weight:600; margin-bottom:12px; color:var(--cream);}
+  .serv-card p{font-size:14px; color:var(--steel); line-height:1.65;}
+  .serv-card .tag{
+    position:absolute; top:36px; right:34px; font-family:'Bebas Neue',sans-serif;
+    font-size:34px; color:rgba(240,185,11,0.14); letter-spacing:0.05em;
+  }
+
+  /* ---------- PROCESSO ---------- */
+  .processo{background:var(--navy-900); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .proc-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+  .proc-step{padding:0 28px; position:relative;}
+  .proc-step:not(:last-child)::after{
+    content:"›"; position:absolute; top:0; right:-4px; color:var(--gold-700); font-size:22px;
+  }
+  .proc-step .num{font-size:46px; color:var(--gold-500); display:block; margin-bottom:14px;}
+  .proc-step h3{font-size:16px; font-weight:600; margin-bottom:10px; color:var(--cream); letter-spacing:0.03em;}
+  .proc-step p{font-size:13.5px; color:var(--steel); line-height:1.6;}
+
+  /* ---------- GALERIA ---------- */
+  .galeria{background:var(--navy-950);}
+  .gal-grid{display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:180px 180px; gap:14px;}
+  .gal-item{
+    position:relative; border-radius:4px; overflow:hidden;
+    display:flex; align-items:flex-end; padding:18px;
+    border:1px solid var(--line);
+  }
+  .gal-item:nth-child(1){grid-column:span 2; grid-row:span 2;}
+  .gal-item span{
+    position:relative; z-index:2; font-family:'Oswald',sans-serif; font-size:12px;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--cream); font-weight:600;
+  }
+  .g1{background:linear-gradient(160deg,#12213d,#0a1830 70%);}
+  .g2{background:linear-gradient(160deg,#1a2c4d,#0a1830 70%);}
+  .g3{background:linear-gradient(160deg,#0f1f3a,#0a1830 70%);}
+  .g4{background:linear-gradient(160deg,#15294c,#0a1830 70%);}
+  .g5{background:linear-gradient(160deg,#0d1c34,#0a1830 70%);}
+  .gal-item::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(240,185,11,0.05) 0 2px, transparent 2px 30px);
+  }
+  .gal-item::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(6,13,28,0.75), transparent 55%);
+  }
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .depo{background:var(--navy-900); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .depo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  .depo-card{
+    background:var(--navy-800); border:1px solid var(--line); border-radius:4px; padding:32px;
+  }
+  .depo-card .stars{color:var(--gold-500); font-size:14px; letter-spacing:2px; margin-bottom:18px;}
+  .depo-card p{font-size:14.5px; color:var(--cream); line-height:1.7; margin-bottom:22px;}
+  .depo-who{display:flex; align-items:center; gap:12px;}
+  .depo-avatar{
+    width:38px; height:38px; border-radius:50%; background:var(--navy-700);
+    border:1px solid var(--gold-700); display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald',sans-serif; font-size:13px; color:var(--gold-400); font-weight:600;
+  }
+  .depo-who b{font-size:13.5px; color:var(--cream); display:block;}
+  .depo-who span{font-size:12px; color:var(--steel);}
+
+  /* ---------- CTA / CONTATO ---------- */
+  .contato{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(240,185,11,0.09), transparent 55%),
+      var(--navy-950);
+  }
+  .cta-panel{
+    border:1px solid var(--line); border-radius:6px;
+    background:linear-gradient(135deg, var(--navy-800), var(--navy-900));
+    padding:64px; display:grid; grid-template-columns:1.2fr 1fr; gap:50px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-panel::before{
+    content:""; position:absolute; top:-40%; right:-10%; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, rgba(240,185,11,0.14), transparent 70%);
+  }
+  .cta-panel h2{font-size:clamp(26px,3vw,36px); font-weight:600; margin-bottom:16px;}
+  .cta-panel p{color:var(--steel); font-size:15px; line-height:1.7; max-width:440px;}
+  .contact-list{display:flex; flex-direction:column; gap:18px;}
+  .contact-item{
+    display:flex; align-items:center; gap:16px; padding:18px 20px;
+    border:1px solid var(--line); border-radius:4px; background:rgba(6,13,28,0.4);
+    transition:border-color 0.25s, transform 0.25s;
+  }
+  .contact-item:hover{border-color:var(--gold-500); transform:translateX(4px);}
+  .contact-item .ic{
+    width:40px; height:40px; border-radius:50%; border:1px solid var(--gold-700);
+    display:flex; align-items:center; justify-content:center; color:var(--gold-500); flex-shrink:0;
+  }
+  .contact-item b{display:block; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--steel);}
+  .contact-item span{font-size:15px; color:var(--cream); font-weight:500;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 34px; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;}
+  .foot-brand{display:flex; align-items:center; gap:12px;}
+  .foot-brand img{width:34px; height:34px; border-radius:6px; object-fit:cover;}
+  .foot-brand span{font-family:'Oswald',sans-serif; font-size:14px; letter-spacing:0.06em; color:var(--steel);}
+  footer .foot-links{display:flex; gap:26px;}
+  footer .foot-links a{font-size:13px; color:var(--steel); transition:color 0.2s;}
+  footer .foot-links a:hover{color:var(--gold-400);}
+  footer .copy{font-size:12px; color:var(--steel-dark); margin-top:26px; text-align:center;}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .float-wpp{
+    position:fixed; bottom:26px; right:26px; z-index:99;
+    width:58px; height:58px; border-radius:50%; background:var(--gold-500);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px -6px rgba(240,185,11,0.6);
+    transition:transform 0.25s;
+  }
+  .float-wpp:hover{transform:scale(1.08);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:940px){
+    nav ul, .nav-cta{display:none;}
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-left:auto; margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .badge-wrap{order:-1; margin-bottom:20px;}
+    .sobre-grid{grid-template-columns:1fr;}
+    .serv-grid{grid-template-columns:1fr 1fr;}
+    .proc-row{grid-template-columns:1fr 1fr; row-gap:40px;}
+    .proc-step:nth-child(2)::after{display:none;}
+    .gal-grid{grid-template-columns:1fr 1fr; grid-template-rows:auto;}
+    .gal-item{min-height:150px;}
+    .gal-item:nth-child(1){grid-column:span 2; grid-row:span 1;}
+    .depo-grid{grid-template-columns:1fr;}
+    .cta-panel{grid-template-columns:1fr; padding:40px 28px;}
+  }
+  @media (max-width:600px){
+    .serv-grid{grid-template-columns:1fr;}
+    .check-list{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <img src="assets/logo.jpg" alt="BH Detail">
+      <span>BH <b>Detail</b></span>
+    </div>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#depoimentos">Avaliações</a></li>
+    </ul>
+    <a class="nav-cta" href="#contato">Agendar horário</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Estética Automotiva · Belo Horizonte</div>
+      <h1>Cuidado de alto padrão<em>para o brilho do seu carro.</em></h1>
+      <p class="lead">A BH Detail existe para devolver ao seu veículo o acabamento de showroom: pintura protegida, interior impecável e um resultado que se nota de longe. Técnica, produtos de qualidade e atenção a cada detalhe.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contato">Solicitar orçamento</a>
+        <a class="btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>+500</b><span>Veículos atendidos</span></div>
+        <div><b>5.0</b><span>Avaliação dos clientes</span></div>
+        <div><b>100%</b><span>Satisfação garantida</span></div>
+      </div>
+    </div>
+    <div class="badge-wrap">
+      <div class="badge-halo"></div>
+      <div class="badge-ring"></div>
+      <img class="badge-img" src="assets/logo.jpg" alt="Selo BH Detail">
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div>
+    <span>★</span>LAVAGEM PREMIUM<span>★</span>POLIMENTO TÉCNICO<span>★</span>VITRIFICAÇÃO<span>★</span>HIGIENIZAÇÃO INTERNA<span>★</span>ENCERAMENTO<span>★</span>
+    LAVAGEM PREMIUM<span>★</span>POLIMENTO TÉCNICO<span>★</span>VITRIFICAÇÃO<span>★</span>HIGIENIZAÇÃO INTERNA<span>★</span>ENCERAMENTO<span>★</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="sobre-plate sweep">
+      <span class="num">BH</span>
+      <p>Um selo de qualidade construído atendimento após atendimento — cada carro que sai da nossa oficina carrega o padrão BH Detail.</p>
+    </div>
+    <div class="sobre-text">
+      <div class="kicker">Quem somos</div>
+      <h2 style="margin-bottom:20px;">Detalhismo que vira identidade.</h2>
+      <p>A <strong>BH Detail</strong> é uma estética automotiva pensada para quem enxerga o carro como uma extensão da própria imagem. Trabalhamos com processos técnicos, produtos de linha profissional e uma equipe treinada para tratar cada veículo — do popular ao de luxo — com o mesmo nível de exigência.</p>
+      <p>Mais do que lavar, nós <strong>recuperamos, protegemos e valorizamos</strong> o seu carro, com transparência no orçamento e prazo combinado do início ao fim.</p>
+      <ul class="check-list">
+        <li>Produtos e insumos profissionais</li>
+        <li>Equipe treinada e especializada</li>
+        <li>Orçamento claro, sem surpresas</li>
+        <li>Atendimento pontual e cuidadoso</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICOS -->
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Serviços</div>
+      <h2>O tratamento certo para cada etapa do cuidado.</h2>
+      <p>Serviços modulares que podem ser combinados conforme o estado e a necessidade do seu veículo.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card sweep">
+        <span class="tag">01</span>
+        <div class="icon">✦</div>
+        <h3>Lavagem Premium</h3>
+        <p>Lavagem detalhada externa e interna, com produtos neutros que preservam pintura, plásticos e couro.</p>
+      </div>
+      <div class="serv-card sweep">
+        <span class="tag">02</span>
+        <div class="icon">◈</div>
+        <h3>Polimento Técnico</h3>
+        <p>Remoção de riscos finos, hologramas e oxidação, devolvendo profundidade e brilho à pintura original.</p>
+      </div>
+      <div class="serv-card sweep">
+        <span class="tag">03</span>
+        <div class="icon">◆</div>
+        <h3>Vitrificação</h3>
+        <p>Camada de proteção de longa duração contra raios UV, chuva ácida e sujeira, com brilho espelhado.</p>
+      </div>
+      <div class="serv-card sweep">
+        <span class="tag">04</span>
+        <div class="icon">✧</div>
+        <h3>Higienização Interna</h3>
+        <p>Limpeza profunda de bancos, forrações e ar-condicionado, eliminando odores, ácaros e manchas.</p>
+      </div>
+      <div class="serv-card sweep">
+        <span class="tag">05</span>
+        <div class="icon">◇</div>
+        <h3>Revitalização de Faróis</h3>
+        <p>Polimento e proteção de faróis amarelados, recuperando transparência e segurança na condução noturna.</p>
+      </div>
+      <div class="serv-card sweep">
+        <span class="tag">06</span>
+        <div class="icon">✶</div>
+        <h3>Enceramento &amp; Proteção</h3>
+        <p>Acabamento final que realça o brilho e cria uma barreira protetora contra o dia a dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo" id="processo">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:56px;">
+      <div class="kicker">Como funciona</div>
+      <h2>Do agendamento à entrega, sem complicação.</h2>
+    </div>
+    <div class="proc-row">
+      <div class="proc-step">
+        <span class="num">01</span>
+        <h3>Avaliação</h3>
+        <p>Analisamos o estado do veículo e indicamos os serviços mais adequados.</p>
+      </div>
+      <div class="proc-step">
+        <span class="num">02</span>
+        <h3>Orçamento</h3>
+        <p>Valor e prazo definidos antes de qualquer serviço começar, sem surpresas.</p>
+      </div>
+      <div class="proc-step">
+        <span class="num">03</span>
+        <h3>Execução</h3>
+        <p>Processos técnicos aplicados com atenção a cada detalhe do carro.</p>
+      </div>
+      <div class="proc-step">
+        <span class="num">04</span>
+        <h3>Entrega</h3>
+        <p>Conferência final e entrega do veículo pronto para brilhar na rua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Galeria</div>
+      <h2>Antes e depois falam por si.</h2>
+      <p>Espaço reservado para as fotos reais dos trabalhos da BH Detail — substitua pelos registros do seu acervo.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item g1"><span>Polimento — Antes / Depois</span></div>
+      <div class="gal-item g2"><span>Vitrificação</span></div>
+      <div class="gal-item g3"><span>Higienização Interna</span></div>
+      <div class="gal-item g4"><span>Lavagem Premium</span></div>
+      <div class="gal-item g5"><span>Detalhamento de Rodas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:56px;">
+      <div class="kicker">Avaliações</div>
+      <h2>Quem já passou pela BH Detail.</h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p>"Serviço impecável, o carro saiu parecendo novo. Atendimento atencioso do início ao fim."</p>
+        <div class="depo-who">
+          <div class="depo-avatar">RC</div>
+          <div><b>Rafael C.</b><span>Cliente BH Detail</span></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p>"Vitrificação recuperou o brilho da pintura. Trabalho técnico e bem explicado em cada etapa."</p>
+        <div class="depo-who">
+          <div class="depo-avatar">MF</div>
+          <div><b>Mariana F.</b><span>Cliente BH Detail</span></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="stars">★★★★★</div>
+        <p>"Higienização interna tirou manchas que eu achava que não sairiam mais. Recomendo demais."</p>
+        <div class="depo-who">
+          <div class="depo-avatar">TL</div>
+          <div><b>Thiago L.</b><span>Cliente BH Detail</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div class="cta-panel sweep">
+      <div>
+        <div class="kicker">Agende seu horário</div>
+        <h2>Pronto para ver seu carro brilhar de novo?</h2>
+        <p>Fale com a gente pelo Instagram ou WhatsApp e garanta um horário para o seu veículo.</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-item" href="https://www.instagram.com/bhdetail_" target="_blank" rel="noopener">
+          <div class="ic">◎</div>
+          <div><b>Instagram</b><span>@bhdetail_</span></div>
+        </a>
+        <a class="contact-item" href="https://wa.me/5531987288849" target="_blank" rel="noopener">
+          <div class="ic">☏</div>
+          <div><b>WhatsApp</b><span>(31) 98728-8849</span></div>
+        </a>
+        <a class="contact-item" href="#">
+          <div class="ic">⚑</div>
+          <div><b>Localização</b><span>Belo Horizonte — MG</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.jpg" alt="BH Detail">
+        <span>BH Detail — Estética Automotiva</span>
+      </div>
+      <div class="foot-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="https://www.instagram.com/bhdetail_" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 BH Detail. Todos os direitos reservados. Belo Horizonte — MG.</p>
+  </div>
+</footer>
+
+<a class="float-wpp" href="https://wa.me/5531987288849" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M20.5 3.5A11.4 11.4 0 0012 0 11.5 11.5 0 001.6 16.9L0 24l7.3-1.9A11.5 11.5 0 0012 23a11.5 11.5 0 0011.5-11.5A11.4 11.4 0 0020.5 3.5z" fill="#0a1830"/>
+    <path d="M17 14.3c-.3-.2-1.7-.9-2-1s-.5-.1-.7.1-.7 1-.9 1.2-.4.2-.7 0a9.3 9.3 0 01-2.7-1.7 10.2 10.2 0 01-1.9-2.4c-.2-.3 0-.5.1-.6l.5-.6.3-.5a.6.6 0 000-.5c-.1-.2-.7-1.7-1-2.3s-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.8.4A3.5 3.5 0 006 8.9a6.1 6.1 0 001.3 3.2 13.9 13.9 0 005.3 4.7c1.9.8 2.6.9 3.6.7a3 3 0 002-1.4 2.5 2.5 0 00.2-1.4c-.1-.2-.3-.3-.5-.4z" fill="#f0b90b"/>
+  </svg>
+</a>
+
+</body>
+</html>
